@@ -1,7 +1,8 @@
 # Store API
+
 Spring Boot 4 / Java 21 / PostgreSQL / Spring Data JPA / Lombok.
 
-Create database `store`, execute `src/main/resources/schema.sql`, then run `./mvnw spring-boot:run` or `mvn spring-boot:run`. Configure `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` as needed. Hibernate uses `ddl-auto=validate`.
+Create database `store`, execute `src/main/resources/schema.sql`, then run `mvn spring-boot:run`. Configure `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` as needed. Hibernate uses `ddl-auto=validate`.
 
 Swagger: http://localhost:8080/swagger-ui/index.html
 
