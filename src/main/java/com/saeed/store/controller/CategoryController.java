@@ -1,4 +1,61 @@
 package com.saeed.store.controller;
-import com.saeed.store.dtos.*;import com.saeed.store.service.ICategoryService;import jakarta.validation.Valid;import lombok.RequiredArgsConstructor;import org.springframework.http.*;import org.springframework.web.bind.annotation.*;import java.net.URI;import java.util.List;
-@RestController @RequestMapping("/api/categories") @RequiredArgsConstructor
-public class CategoryController {private final ICategoryService service;@GetMapping public List<CategoryDto> findAll(){return service.findAll();}@GetMapping("/{id}") public CategoryDto findById(@PathVariable Long id){return service.findById(id);}@PostMapping public ResponseEntity<CategoryDto> create(@Valid @RequestBody CreateCategoryRequest r){CategoryDto d=service.create(r);return ResponseEntity.created(URI.create("/api/categories/"+d.id())).body(d);}@PutMapping("/{id}") public CategoryDto update(@PathVariable Long id,@Valid @RequestBody CreateCategoryRequest r){return service.update(id,r);}@DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable Long id){service.delete(id);}@GetMapping("/{id}/products") public List<ProductDto> products(@PathVariable Long id){return service.findProducts(id);}}
+
+import com.saeed.store.dtos.CategoryDto;
+import com.saeed.store.dtos.CreateCategoryRequest;
+import com.saeed.store.dtos.ProductDto;
+import com.saeed.store.service.ICategoryService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.net.URI;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/categories")
+@RequiredArgsConstructor
+public class CategoryController {
+
+    private final ICategoryService service;
+
+    @GetMapping
+    public List<CategoryDto> findAll() {
+        return service.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public CategoryDto findById(@PathVariable Long id) {
+        return service.findById(id);
+    }
+
+    @PostMapping
+    public ResponseEntity<CategoryDto> create(
+            @Valid @RequestBody CreateCategoryRequest request
+    ) {
+        CategoryDto category = service.create(request);
+        URI location = URI.create("/api/categories/" + category.id());
+
+        return ResponseEntity.created(location).body(category);
+    }
+
+    @PutMapping("/{id}")
+    public CategoryDto update(
+            @PathVariable Long id,
+            @Valid @RequestBody CreateCategoryRequest request
+    ) {
+        return service.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+
+    @GetMapping("/{id}/products")
+    public List<ProductDto> findProducts(@PathVariable Long id) {
+        return service.findProducts(id);
+    }
+}
