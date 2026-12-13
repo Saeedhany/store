@@ -1,0 +1,12 @@
+package com.saeed.store.service.impl;
+import com.saeed.store.dtos.*;import com.saeed.store.exception.*;import com.saeed.store.model.*;import com.saeed.store.repository.*;import com.saeed.store.service.ICategoryService;import lombok.RequiredArgsConstructor;import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;import java.math.BigDecimal;import java.util.*;
+@Service @RequiredArgsConstructor @Transactional(readOnly=true)
+public class CategoryServiceImpl implements ICategoryService {private final CategoryRepository repository;private final ProductRepository products;
+public List<CategoryDto> findAll(){return repository.findAll().stream().map(this::dto).toList();} public CategoryDto findById(Long id){return dto(get(id));}
+@Transactional public CategoryDto create(CreateCategoryRequest r){if(repository.existsByNameIgnoreCase(r.name()))throw new DuplicateResourceException("category name already exists");return dto(repository.save(new Category(r.name())));}
+@Transactional public CategoryDto update(Long id,CreateCategoryRequest r){Category c=get(id);if(repository.existsByNameIgnoreCaseAndIdNot(r.name(),id))throw new DuplicateResourceException("category name already exists");c.setName(r.name());return dto(c);}
+@Transactional public void delete(Long id){Category c=get(id);if(products.existsByCategoryId(id))throw new RelatedResourceException("cannot delete category while it has products");repository.delete(c);}
+public List<ProductDto> findProducts(Long id){get(id);return products.findByCategoryId(id).stream().map(this::productDto).toList();}
+private Category get(Long id){return repository.findById(id).orElseThrow(()->new ResourceNotFoundException("category "+id+" not found"));}
+private CategoryDto dto(Category c){List<Product> ps=products.findByCategoryId(c.getId());BigDecimal value=ps.stream().map(p->BigDecimal.valueOf((long)p.getPrice()*p.getStock())).reduce(BigDecimal.ZERO,BigDecimal::add);return new CategoryDto(c.getId(),c.getName(),ps.size(),value);}
+private ProductDto productDto(Product p){return new ProductDto(p.getId(),p.getName(),p.getPrice(),p.getStock(),p.getCategory().getId(),p.getCategory().getName(),p.getSupplier().getId(),p.getSupplier().getName());}}

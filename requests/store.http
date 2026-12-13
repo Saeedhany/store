@@ -1,0 +1,111 @@
+@baseUrl = http://localhost:8080
+
+### Initial data
+GET {{baseUrl}}/api/categories
+GET {{baseUrl}}/api/suppliers
+GET {{baseUrl}}/api/products
+
+### Category CRUD
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+
+{"name":"Monitors"}
+
+###
+GET {{baseUrl}}/api/categories/1
+
+###
+PUT {{baseUrl}}/api/categories/1
+Content-Type: application/json
+
+{"name":"Gaming Laptops"}
+
+###
+GET {{baseUrl}}/api/categories/1/products
+
+### Supplier CRUD
+POST {{baseUrl}}/api/suppliers
+Content-Type: application/json
+
+{"name":"New Supplier","phone":"01000000000","city":"Cairo"}
+
+###
+GET {{baseUrl}}/api/suppliers/1
+
+###
+PUT {{baseUrl}}/api/suppliers/1
+Content-Type: application/json
+
+{"name":"Delta Computers Updated","phone":"0482221111","city":"Shebin El Kom"}
+
+###
+GET {{baseUrl}}/api/suppliers/1/products
+
+### Product CRUD
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{"name":"Mechanical Keyboard","price":2500,"stock":12,"categoryId":2,"supplierId":1}
+
+###
+GET {{baseUrl}}/api/products/1
+
+###
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{"name":"Lenovo IdeaPad 5","price":33000,"stock":6,"categoryId":1,"supplierId":1}
+
+###
+POST {{baseUrl}}/api/products/1/sell
+Content-Type: application/json
+
+{"quantity":2}
+
+###
+POST {{baseUrl}}/api/products/1/restock
+Content-Type: application/json
+
+{"quantity":10}
+
+### Expected 400: validation errors
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{"name":"","price":0,"stock":-1,"categoryId":null,"supplierId":1}
+
+### Expected 404: missing referenced category
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{"name":"Unknown Category Product","price":100,"stock":1,"categoryId":999,"supplierId":1}
+
+### Expected 404: missing product
+GET {{baseUrl}}/api/products/999
+
+### Expected 409: duplicate product name
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{"name":"lenovo ideapad 5","price":30000,"stock":2,"categoryId":1,"supplierId":1}
+
+### Expected 409: oversell
+POST {{baseUrl}}/api/products/1/sell
+Content-Type: application/json
+
+{"quantity":1000}
+
+### Expected 409: price change over 50%
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{"name":"Lenovo IdeaPad 5","price":60000,"stock":6,"categoryId":1,"supplierId":1}
+
+### Expected 409: delete category/supplier that is still referenced
+DELETE {{baseUrl}}/api/categories/1
+DELETE {{baseUrl}}/api/suppliers/1
+
+### Deletes
+DELETE {{baseUrl}}/api/products/2
+DELETE {{baseUrl}}/api/categories/2
+DELETE {{baseUrl}}/api/suppliers/2

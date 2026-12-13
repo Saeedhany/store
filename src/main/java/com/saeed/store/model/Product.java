@@ -1,0 +1,5 @@
+package com.saeed.store.model;
+import jakarta.persistence.*;
+import lombok.*;
+@Entity @Table(name="products") @Getter @Setter @NoArgsConstructor(access=AccessLevel.PROTECTED)
+public class Product { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @Column(nullable=false,unique=true) private String name; @Column(nullable=false) private int price; @Column(nullable=false) private int stock; @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="category_id",nullable=false) private Category category; @ManyToOne(fetch=FetchType.LAZY,optional=false) @JoinColumn(name="supplier_id",nullable=false) private Supplier supplier; public Product(String name,int price,int stock,Category category,Supplier supplier){this.name=name;this.price=price;this.stock=stock;this.category=category;this.supplier=supplier;} }

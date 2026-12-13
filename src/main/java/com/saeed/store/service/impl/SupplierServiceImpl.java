@@ -1,0 +1,11 @@
+package com.saeed.store.service.impl;
+import com.saeed.store.dtos.*;import com.saeed.store.exception.*;import com.saeed.store.model.*;import com.saeed.store.repository.*;import com.saeed.store.service.ISupplierService;import lombok.RequiredArgsConstructor;import org.springframework.stereotype.Service;import org.springframework.transaction.annotation.Transactional;import java.util.*;
+@Service @RequiredArgsConstructor @Transactional(readOnly=true)
+public class SupplierServiceImpl implements ISupplierService {private final SupplierRepository repository;private final ProductRepository products;
+public List<SupplierDto> findAll(){return repository.findAll().stream().map(this::dto).toList();}public SupplierDto findById(Long id){return dto(get(id));}
+@Transactional public SupplierDto create(CreateSupplierRequest r){if(repository.existsByNameIgnoreCase(r.name()))throw new DuplicateResourceException("supplier name already exists");return dto(repository.save(new Supplier(r.name(),r.phone(),r.city())));}
+@Transactional public SupplierDto update(Long id,CreateSupplierRequest r){Supplier s=get(id);if(repository.existsByNameIgnoreCaseAndIdNot(r.name(),id))throw new DuplicateResourceException("supplier name already exists");s.setName(r.name());s.setPhone(r.phone());s.setCity(r.city());return dto(s);}
+@Transactional public void delete(Long id){Supplier s=get(id);if(products.existsBySupplierId(id))throw new RelatedResourceException("cannot delete supplier while it has products");repository.delete(s);}
+public List<ProductDto> findProducts(Long id){get(id);return products.findBySupplierId(id).stream().map(this::productDto).toList();}
+private Supplier get(Long id){return repository.findById(id).orElseThrow(()->new ResourceNotFoundException("supplier "+id+" not found"));}private SupplierDto dto(Supplier s){return new SupplierDto(s.getId(),s.getName(),s.getPhone(),s.getCity());}
+private ProductDto productDto(Product p){return new ProductDto(p.getId(),p.getName(),p.getPrice(),p.getStock(),p.getCategory().getId(),p.getCategory().getName(),p.getSupplier().getId(),p.getSupplier().getName());}}
