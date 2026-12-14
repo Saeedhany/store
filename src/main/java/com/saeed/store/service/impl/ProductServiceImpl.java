@@ -71,7 +71,7 @@ public class ProductServiceImpl implements IProductService {
         long oldPrice = product.getPrice();
         long newPrice = request.price();
 
-        if (newPrice * 2 < oldPrice || newPrice > oldPrice * 2) {
+        if (newPrice * 2 < oldPrice || newPrice * 2 > oldPrice * 3) {
             throw new BusinessRuleException(
                     "price cannot increase or decrease by more than 50% in one update"
             );
