@@ -94,6 +94,12 @@ public class SupplierServiceImpl implements ISupplierService {
                 .toList();
     }
 
+
+
+
+
+
+    //-----------------------
     private Supplier getSupplier(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(

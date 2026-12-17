@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 public record CategoryDto(
         Long id,
         String name,
-        long productCount,
-        BigDecimal inventoryValue
+        long productCount
+       // BigDecimal inventoryValue
 ) {
 }

@@ -113,11 +113,16 @@ public class ProductServiceImpl implements IProductService {
     @Transactional
     public ProductDto restock(Long id, QuantityRequest request) {
         Product product = getProduct(id);
-        product.setStock(Math.addExact(product.getStock(), request.quantity()));
+        product.setStock(product.getStock() + request.quantity());
 
         return toProductDto(product);
     }
 
+
+
+
+
+    // -------------------------------------------
     private Product getProduct(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(

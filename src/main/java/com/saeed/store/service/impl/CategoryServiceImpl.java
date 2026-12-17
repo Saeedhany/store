@@ -88,6 +88,10 @@ public class CategoryServiceImpl implements ICategoryService {
                 .toList();
     }
 
+
+
+
+    //--------------------------------
     private Category getCategory(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(
@@ -98,17 +102,10 @@ public class CategoryServiceImpl implements ICategoryService {
     private CategoryDto toCategoryDto(Category category) {
         List<Product> categoryProducts = products.findByCategoryId(category.getId());
 
-        BigDecimal inventoryValue = categoryProducts.stream()
-                .map(product -> BigDecimal.valueOf(
-                        (long) product.getPrice() * product.getStock()
-                ))
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
-
         return new CategoryDto(
                 category.getId(),
                 category.getName(),
-                categoryProducts.size(),
-                inventoryValue
+                categoryProducts.size()
         );
     }
 
