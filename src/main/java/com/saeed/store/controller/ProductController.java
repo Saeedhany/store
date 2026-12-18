@@ -35,9 +35,8 @@ public class ProductController {
             @Valid @RequestBody CreateProductRequest request
     ) {
         ProductDto product = service.create(request);
-        URI location = URI.create("/api/products/" + product.id());
 
-        return ResponseEntity.created(location).body(product);
+        return ResponseEntity.status(HttpStatus.CREATED).body(product);
     }
 
     @PutMapping("/{id}")

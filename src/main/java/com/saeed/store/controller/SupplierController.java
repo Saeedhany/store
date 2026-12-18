@@ -35,9 +35,8 @@ public class SupplierController {
             @Valid @RequestBody CreateSupplierRequest request
     ) {
         SupplierDto supplier = service.create(request);
-        URI location = URI.create("/api/suppliers/" + supplier.id());
 
-        return ResponseEntity.created(location).body(supplier);
+        return ResponseEntity.status(HttpStatus.CREATED).body(supplier);
     }
 
     @PutMapping("/{id}")

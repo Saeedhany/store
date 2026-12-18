@@ -35,9 +35,9 @@ public class CategoryController {
             @Valid @RequestBody CreateCategoryRequest request
     ) {
         CategoryDto category = service.create(request);
-        URI location = URI.create("/api/categories/" + category.id());
 
-        return ResponseEntity.created(location).body(category);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(category);
     }
 
     @PutMapping("/{id}")
